@@ -1,0 +1,25 @@
+version: "3.8"
+services:
+  mongo:
+    image: mongo:6.0
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: mern-social
+    ports:
+      - "27018:27017"  # Changed from 27017:27017
+    
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: mongodb://mongo:27017/mern-social  # Keep this as is - internal Docker network
+    ports:
+      - "3000:3000"
+
+volumes:
+  mongo-data:
